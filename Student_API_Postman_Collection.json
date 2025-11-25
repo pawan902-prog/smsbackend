@@ -1,0 +1,394 @@
+{
+    "info": {
+        "_postman_id": "student-api-collection",
+        "name": "Student Management API Collection",
+        "description": "Collection for Student Management APIs - Create and Update student information across multiple tabs",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Create Student (Basic Information)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"studentName\": \"John Doe\",\n    \"gender\": \"Male\",\n    \"email\": \"john.doe@example.com\",\n    \"category\": \"General\",\n    \"city\": \"New York\",\n    \"pinCode\": \"10001\",\n    \"age\": 15,\n    \"dob\": \"2008-05-15\",\n    \"phoneNumber\": \"+1234567890\",\n    \"address\": \"123 Main Street\",\n    \"state\": \"New York\",\n    \"profileImage\": \"https://example.com/profile.jpg\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/students",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students"
+                    ]
+                },
+                "description": "Create a new student with basic information (First Tab). Returns studentId for subsequent updates."
+            },
+            "response": []
+        },
+        {
+            "name": "2. Update Medical & Physical Details",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "if (pm.response.code === 201) {",
+                            "    var jsonData = pm.response.json();",
+                            "    if (jsonData.result && jsonData.result.data && jsonData.result.data.studentId) {",
+                            "        pm.environment.set(\"student_id\", jsonData.result.data.studentId);",
+                            "    }",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"height\": \"5'8\\\"\",\n    \"weight\": \"65 kg\",\n    \"bloodGroup\": \"O+\",\n    \"lastMedicalCheckupDate\": \"2024-01-15\",\n    \"medicalReport\": \"https://example.com/medical-report.pdf\",\n    \"allergies\": \"None\",\n    \"doctorRemarks\": \"Fit & Healthy\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}/medical",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}",
+                        "medical"
+                    ]
+                },
+                "description": "Update medical and physical details (Second Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "3. Update Parents & Guardian Details",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"fatherDetails\": {\n        \"loginId\": \"father123\",\n        \"name\": \"Robert Doe\",\n        \"occupation\": \"Engineer\",\n        \"contactNo\": \"+1234567891\",\n        \"email\": \"robert.doe@example.com\",\n        \"parentIncome\": \"₹8,00,000 / yr\"\n    },\n    \"motherDetails\": {\n        \"loginId\": \"mother123\",\n        \"name\": \"Jane Doe\",\n        \"occupation\": \"Teacher\",\n        \"contactNo\": \"+1234567892\",\n        \"email\": \"jane.doe@example.com\"\n    },\n    \"guardianDetails\": {\n        \"name\": \"Michael Doe\",\n        \"relation\": \"Uncle\"\n    }\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}/parents-guardian",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}",
+                        "parents-guardian"
+                    ]
+                },
+                "description": "Update parents and guardian details (Third Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "4. Update Academic Information",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"studentApaarId\": \"APAAR123456\",\n    \"penNo\": \"PEN789012\",\n    \"admissionNo\": \"ADM2024001\",\n    \"admissionDate\": \"2024-04-01\",\n    \"class\": \"10th\",\n    \"section\": \"A\",\n    \"rollNo\": \"25\",\n    \"classTeacher\": \"Mrs. Smith\",\n    \"previousSchool\": \"ABC School\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}/academic",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}",
+                        "academic"
+                    ]
+                },
+                "description": "Update academic information (Fourth Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "5. Update Transport Details",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"busNo\": \"BUS-101\",\n    \"routeName\": \"Route A\",\n    \"departureTime\": \"07:00 AM\",\n    \"arrivalTime\": \"03:00 PM\",\n    \"driverName\": \"Mr. Annette Black\",\n    \"hostelFacilities\": false\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}/transport",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}",
+                        "transport"
+                    ]
+                },
+                "description": "Update transport management details (Fifth Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "6. Update Documents",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"aadharCard\": \"https://example.com/aadhar.pdf\",\n    \"birthCertificate\": \"https://example.com/birth-cert.pdf\",\n    \"previousSchoolTC\": \"https://example.com/tc.pdf\",\n    \"previousReportCard\": \"https://example.com/report-card.pdf\",\n    \"admissionForm\": \"https://example.com/admission-form.pdf\",\n    \"feesReceipt\": \"https://example.com/fees-receipt.pdf\",\n    \"transportIdBusPass\": \"https://example.com/bus-pass.pdf\",\n    \"hostelBoardingForm\": \"https://example.com/hostel-form.pdf\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}/documents",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}",
+                        "documents"
+                    ]
+                },
+                "description": "Update student documents (Sixth Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "Get Student by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}"
+                    ]
+                },
+                "description": "Get complete student information by ID"
+            },
+            "response": []
+        },
+        {
+            "name": "Get All Students",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/students?page=1&limit=10&status=active&class=10th&search=",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students"
+                    ],
+                    "query": [
+                        {
+                            "key": "page",
+                            "value": "1",
+                            "description": "Page number"
+                        },
+                        {
+                            "key": "limit",
+                            "value": "10",
+                            "description": "Items per page"
+                        },
+                        {
+                            "key": "status",
+                            "value": "active",
+                            "description": "Filter by status (active, inactive, graduated, transferred)",
+                            "disabled": true
+                        },
+                        {
+                            "key": "class",
+                            "value": "10th",
+                            "description": "Filter by class",
+                            "disabled": true
+                        },
+                        {
+                            "key": "search",
+                            "value": "",
+                            "description": "Search by name, email, admission number, or Apaar ID",
+                            "disabled": true
+                        }
+                    ]
+                },
+                "description": "Get all students with pagination and optional filters"
+            },
+            "response": []
+        },
+        {
+            "name": "Delete Student",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/students/{{student_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "students",
+                        "{{student_id}}"
+                    ]
+                },
+                "description": "Delete a student record"
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5001",
+            "type": "string"
+        },
+        {
+            "key": "admin_token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "student_id",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}

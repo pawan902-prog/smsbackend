@@ -1,0 +1,359 @@
+{
+    "info": {
+        "_postman_id": "teacher-api-collection",
+        "name": "Teacher Management API Collection",
+        "description": "Collection for Teacher Management APIs - Create and update teacher information across multiple tabs",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Create Teacher (Basic Details & Medical)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "if (pm.response.code === 201) {",
+                            "    var jsonData = pm.response.json();",
+                            "    if (jsonData.result && jsonData.result.data && jsonData.result.data.teacherId) {",
+                            "        pm.environment.set(\"teacher_id\", jsonData.result.data.teacherId);",
+                            "    }",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"teacherName\": \"Mrs. Sarah Johnson\",\n    \"gender\": \"Female\",\n    \"email\": \"sarah.johnson@school.com\",\n    \"phoneNumber\": \"+1234567890\",\n    \"age\": 35,\n    \"category\": \"General\",\n    \"address\": \"456 Teacher Street\",\n    \"city\": \"New York\",\n    \"pinCode\": \"10002\",\n    \"state\": \"New York\",\n    \"profileImage\": \"https://example.com/teacher-profile.jpg\",\n    \"height\": \"5'6\\\"\",\n    \"weight\": \"60 kg\",\n    \"bloodGroup\": \"B+\",\n    \"allergies\": \"None\",\n    \"medicalReport\": \"https://example.com/medical-report.pdf\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/teachers",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers"
+                    ]
+                },
+                "description": "Create a new teacher with basic details and medical information (First Tab). Returns teacherId for subsequent updates."
+            },
+            "response": []
+        },
+        {
+            "name": "2. Update Professional Details",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"teacherId\": \"TCH001\",\n    \"designation\": \"Senior Teacher\",\n    \"department\": \"Mathematics\",\n    \"subjectsAssigned\": [\"Mathematics\", \"Physics\"],\n    \"assignedClasses\": [\"10th A\", \"10th B\", \"11th A\"],\n    \"classIncharge\": \"10th A\",\n    \"employeeType\": \"Full Time\",\n    \"joiningDate\": \"2020-01-15\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/teachers/{{teacher_id}}/professional",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers",
+                        "{{teacher_id}}",
+                        "professional"
+                    ]
+                },
+                "description": "Update professional details (Second Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "3. Update Salary & Bank Details",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"basicSalary\": \"₹50,000\",\n    \"accountHolderName\": \"Sarah Johnson\",\n    \"accountNo\": \"1234567890\",\n    \"bankName\": \"State Bank of India\",\n    \"ifscCode\": \"SBIN0001234\",\n    \"panNo\": \"ABCDE1234F\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/teachers/{{teacher_id}}/salary-bank",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers",
+                        "{{teacher_id}}",
+                        "salary-bank"
+                    ]
+                },
+                "description": "Update salary and bank details (Third Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "4. Update Background Information",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"aboutBio\": \"Experienced mathematics teacher with 10+ years of teaching experience. Passionate about making math fun and accessible.\",\n    \"education\": \"M.Sc. in Mathematics from XYZ University, B.Ed. from ABC College\",\n    \"experience\": \"10 years\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/teachers/{{teacher_id}}/background",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers",
+                        "{{teacher_id}}",
+                        "background"
+                    ]
+                },
+                "description": "Update background information (Fourth Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "5. Update Documents",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"aadharCard\": \"https://example.com/aadhar.pdf\",\n    \"birthCertificate\": \"https://example.com/birth-cert.pdf\",\n    \"tenthDMC\": \"https://example.com/10th-dmc.pdf\",\n    \"twelfthDMC\": \"https://example.com/12th-dmc.pdf\",\n    \"graduationResult\": \"https://example.com/graduation-result.pdf\",\n    \"msc\": \"https://example.com/msc-cert.pdf\",\n    \"bed\": \"https://example.com/bed-cert.pdf\",\n    \"previousSchoolExperienceLetter\": \"https://example.com/experience-letter.pdf\",\n    \"characterCertificate\": \"https://example.com/character-cert.pdf\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/teachers/{{teacher_id}}/documents",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers",
+                        "{{teacher_id}}",
+                        "documents"
+                    ]
+                },
+                "description": "Update teacher documents (Fifth Tab)"
+            },
+            "response": []
+        },
+        {
+            "name": "Get Teacher by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/teachers/{{teacher_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers",
+                        "{{teacher_id}}"
+                    ]
+                },
+                "description": "Get complete teacher information by ID"
+            },
+            "response": []
+        },
+        {
+            "name": "Get All Teachers",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/teachers?page=1&limit=10&status=active&department=Mathematics&employeeType=Full Time&search=",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers"
+                    ],
+                    "query": [
+                        {
+                            "key": "page",
+                            "value": "1",
+                            "description": "Page number"
+                        },
+                        {
+                            "key": "limit",
+                            "value": "10",
+                            "description": "Items per page"
+                        },
+                        {
+                            "key": "status",
+                            "value": "active",
+                            "description": "Filter by status (active, inactive, resigned, retired)",
+                            "disabled": true
+                        },
+                        {
+                            "key": "department",
+                            "value": "Mathematics",
+                            "description": "Filter by department",
+                            "disabled": true
+                        },
+                        {
+                            "key": "employeeType",
+                            "value": "Full Time",
+                            "description": "Filter by employee type (Part Time, Full Time, Contract, Temporary)",
+                            "disabled": true
+                        },
+                        {
+                            "key": "search",
+                            "value": "",
+                            "description": "Search by name, email, phone, or teacher ID",
+                            "disabled": true
+                        }
+                    ]
+                },
+                "description": "Get all teachers with pagination and optional filters"
+            },
+            "response": []
+        },
+        {
+            "name": "Delete Teacher",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/teachers/{{teacher_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "teachers",
+                        "{{teacher_id}}"
+                    ]
+                },
+                "description": "Delete a teacher record"
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5001",
+            "type": "string"
+        },
+        {
+            "key": "admin_token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "teacher_id",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}

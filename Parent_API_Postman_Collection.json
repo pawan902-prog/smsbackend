@@ -1,0 +1,433 @@
+{
+    "info": {
+        "_postman_id": "parent-api-collection",
+        "name": "Parent Management API Collection",
+        "description": "Collection for Parent Management APIs - Create parent, link multiple students, and manage parent information",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Create Parent (Basic Details)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "if (pm.response.code === 201) {",
+                            "    var jsonData = pm.response.json();",
+                            "    if (jsonData.result && jsonData.result.data && jsonData.result.data.parentId) {",
+                            "        pm.environment.set(\"parent_id\", jsonData.result.data.parentId);",
+                            "    }",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"parentId\": \"PARENT001\",\n    \"parentName\": \"John Doe\",\n    \"gender\": \"Male\",\n    \"email\": \"john.doe@example.com\",\n    \"phoneNumber\": \"+1234567890\",\n    \"age\": 45,\n    \"occupation\": \"Engineer\",\n    \"annualIncome\": \"₹8,00,000 / yr\",\n    \"relationToStudent\": \"Father\",\n    \"category\": \"General\",\n    \"address\": \"123 Main Street\",\n    \"city\": \"New York\",\n    \"pinCode\": \"10001\",\n    \"state\": \"New York\",\n    \"profileImage\": \"https://example.com/profile.jpg\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/parents",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents"
+                    ]
+                },
+                "description": "Create a new parent with basic information. Returns parentId for subsequent operations."
+            },
+            "response": []
+        },
+        {
+            "name": "2. Update Parent Documents",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"aadharCard\": \"https://example.com/aadhar.pdf\",\n    \"birthCertificate\": \"https://example.com/birth-cert.pdf\",\n    \"incomeCertificate\": \"https://example.com/income-cert.pdf\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}/documents",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}",
+                        "documents"
+                    ]
+                },
+                "description": "Update parent documents (Aadhar Card, Birth Certificate, Income Certificate)"
+            },
+            "response": []
+        },
+        {
+            "name": "3. Add Student with Full Details (Linked Student Form)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "if (pm.response.code === 201) {",
+                            "    var jsonData = pm.response.json();",
+                            "    if (jsonData.result && jsonData.result.data && jsonData.result.data.student && jsonData.result.data.student._id) {",
+                            "        pm.environment.set(\"student_id\", jsonData.result.data.student._id);",
+                            "    }",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"studentName\": \"Jane Doe\",\n    \"studentApaarId\": \"APAAR123456\",\n    \"penNo\": \"PEN789012\",\n    \"admissionNo\": \"ADM2024002\",\n    \"admissionDate\": \"2024-04-01\",\n    \"class\": \"10th\",\n    \"section\": \"A\",\n    \"rollNo\": \"26\",\n    \"classTeacher\": \"Mrs. Smith\",\n    \"previousSchool\": \"ABC School\",\n    \"profileImage\": \"https://example.com/student-profile.jpg\",\n    \"gender\": \"Female\",\n    \"email\": \"jane.doe@example.com\",\n    \"age\": 15,\n    \"dob\": \"2008-05-20\",\n    \"phoneNumber\": \"+1234567891\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}/add-student",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}",
+                        "add-student"
+                    ]
+                },
+                "description": "Create a new student with full details from Linked Student form and automatically link to parent. If student with same email exists, it will update and link instead."
+            },
+            "response": []
+        },
+        {
+            "name": "4. Link Existing Students to Parent",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"studentIds\": [\n        \"{{student_id}}\",\n        \"{{student_id_2}}\"\n    ]\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}/link-students",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}",
+                        "link-students"
+                    ]
+                },
+                "description": "Link multiple existing students to a parent by providing their IDs."
+            },
+            "response": []
+        },
+        {
+            "name": "Get Linked Students",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}/students",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}",
+                        "students"
+                    ]
+                },
+                "description": "Get all students linked to a parent"
+            },
+            "response": []
+        },
+        {
+            "name": "Unlink Student from Parent",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}/unlink-student/{{student_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}",
+                        "unlink-student",
+                        "{{student_id}}"
+                    ]
+                },
+                "description": "Unlink a specific student from a parent"
+            },
+            "response": []
+        },
+        {
+            "name": "Get Parent by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}"
+                    ]
+                },
+                "description": "Get complete parent information including all linked students"
+            },
+            "response": []
+        },
+        {
+            "name": "Get All Parents",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/parents?page=1&limit=10&status=active&relationToStudent=Father&search=",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents"
+                    ],
+                    "query": [
+                        {
+                            "key": "page",
+                            "value": "1",
+                            "description": "Page number"
+                        },
+                        {
+                            "key": "limit",
+                            "value": "10",
+                            "description": "Items per page"
+                        },
+                        {
+                            "key": "status",
+                            "value": "active",
+                            "description": "Filter by status (active, inactive)",
+                            "disabled": true
+                        },
+                        {
+                            "key": "relationToStudent",
+                            "value": "Father",
+                            "description": "Filter by relation (Father, Mother, Guardian, Other)",
+                            "disabled": true
+                        },
+                        {
+                            "key": "search",
+                            "value": "",
+                            "description": "Search by name, email, phone, or parent ID",
+                            "disabled": true
+                        }
+                    ]
+                },
+                "description": "Get all parents with pagination and optional filters"
+            },
+            "response": []
+        },
+        {
+            "name": "Update Parent Details",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"parentName\": \"John Doe Updated\",\n    \"occupation\": \"Senior Engineer\",\n    \"annualIncome\": \"₹10,00,000 / yr\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}"
+                    ]
+                },
+                "description": "Update parent basic details"
+            },
+            "response": []
+        },
+        {
+            "name": "Delete Parent",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{admin_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/parents/{{parent_id}}",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "parents",
+                        "{{parent_id}}"
+                    ]
+                },
+                "description": "Delete a parent (will also unlink from all students)"
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5001",
+            "type": "string"
+        },
+        {
+            "key": "admin_token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "parent_id",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "student_id",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "student_id_2",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}

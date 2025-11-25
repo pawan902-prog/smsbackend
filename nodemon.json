@@ -1,0 +1,22 @@
+{
+    "watch": [
+        "server/",
+        "Auth/",
+        "middleware/",
+        "config/",
+        "utils/",
+        "memberCreation/",
+        "clubCreation/"
+    ],
+    "ext": "js,json",
+    "ignore": [
+        "node_modules/",
+        "*.test.js",
+        "*.spec.js"
+    ],
+    "exec": "node server/server.js",
+    "env": {
+        "NODE_ENV": "development"
+    },
+    "delay": 1000
+}
